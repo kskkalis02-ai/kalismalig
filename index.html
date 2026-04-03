@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>மாலிகை கடை - Maligai Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1a6b3a;
+  --green-light: #28a745;
+  --green-pale: #e8f5e9;
+  --yellow: #f5c518;
+  --yellow-light: #fff9e6;
+  --red: #c0392b;
+  --red-light: #fdecea;
+  --orange: #e67e22;
+  --white: #ffffff;
+  --bg: #f7f3ec;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --text-light: #666;
+  --border: #e0d9cf;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 8px 32px rgba(26,107,58,0.15);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', 'Noto Sans Tamil', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }
+
+/* ===== PAGES ===== */
+.page { }
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--green);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.navbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 64px; gap: 16px;
+}
+
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; text-decoration: none;
+}
+.brand-icon {
+  width: 40px; height: 40px; background: var(--yellow);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.brand-name {
+  color: white; font-size: 18px; font-weight: 700; line-height: 1.1;
+}
+.brand-name span { display: block; font-size: 11px; font-weight: 400; opacity: 0.85; }
+
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  list-style: none; flex-wrap: wrap;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.88); text-decoration: none;
+  font-size: 13px; font-weight: 500; padding: 6px 10px;
+  border-radius: 6px; transition: all .2s; cursor: pointer;
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+.nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.18); color: white; }
+
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.search-bar {
+  display: flex; align-items: center;
+  background: rgba(255,255,255,0.15); border-radius: 24px;
+  padding: 6px 14px; gap: 8px; min-width: 180px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.search-bar input {
+  background: none; border: none; outline: none;
+  color: white; font-size: 13px; width: 130px;
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.search-bar input::placeholder { color: rgba(255,255,255,0.6); }
+.search-bar .search-icon { color: rgba(255,255,255,0.7); font-size: 14px; }
+
+.cart-btn {
+  position: relative; background: var(--yellow);
+  border: none; border-radius: 50px; padding: 8px 16px;
+  cursor: pointer; font-weight: 600; font-size: 13px;
+  display: flex; align-items: center; gap: 6px; color: var(--green);
+  transition: all .2s;
+}
+.cart-btn:hover { background: #f0b800; transform: scale(1.03); }
+.cart-count {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--red); color: white;
+  width: 18px; height: 18px; border-radius: 50%;
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.admin-link {
+  background: rgba(255,255,255,0.15); color: white;
+  border: 1px solid rgba(255,255,255,0.3); border-radius: 6px;
+  padding: 6px 12px; font-size: 12px; cursor: pointer;
+  transition: all .2s;
+}
+.admin-link:hover { background: rgba(255,255,255,0.25); }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(135deg, var(--green) 0%, #0f4a28 50%, #1a6b3a 100%);
+  position: relative; overflow: hidden; padding: 60px 24px;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 1;
+}
+.hero-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; position: relative; z-index: 1;
+}
+.hero-text h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: white;
+  line-height: 1.15; font-family: 'Noto Sans Tamil', sans-serif;
+}
+.hero-text h1 span { color: var(--yellow); }
+.hero-text p { color: rgba(255,255,255,0.8); margin: 16px 0 28px; font-size: 15px; max-width: 440px; }
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--yellow); color: var(--green); border: none;
+  padding: 12px 28px; border-radius: 50px; font-weight: 700;
+  font-size: 14px; cursor: pointer; transition: all .2s;
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.btn-primary:hover { background: #f0b800; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245,197,24,0.4); }
+.btn-outline {
+  background: transparent; color: white;
+  border: 2px solid rgba(255,255,255,0.5); padding: 12px 28px;
+  border-radius: 50px; font-weight: 600; font-size: 14px; cursor: pointer;
+  transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+.hero-badges { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.badge {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  color: white; padding: 6px 14px; border-radius: 50px; font-size: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.hero-visual {
+  display: grid; grid-template-columns: repeat(2,1fr); gap: 12px;
+  flex-shrink: 0; width: 300px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 14px; padding: 16px; text-align: center; color: white;
+  backdrop-filter: blur(8px);
+}
+.hero-card .emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+.hero-card .label { font-size: 11px; font-family: 'Noto Sans Tamil', sans-serif; opacity: 0.9; }
+.hero-card .count { font-size: 18px; font-weight: 700; color: var(--yellow); }
+
+/* ===== OFFERS SECTION ===== */
+.offers-strip {
+  background: var(--yellow); padding: 10px 24px;
+  display: flex; align-items: center; gap: 16px; overflow: hidden;
+}
+.offer-ticker { display: flex; gap: 40px; animation: ticker 20s linear infinite; white-space: nowrap; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.offer-item { font-size: 13px; font-weight: 600; color: var(--green); display: flex; align-items: center; gap: 8px; }
+
+/* ===== SECTION ===== */
+.section { max-width: 1280px; margin: 0 auto; padding: 48px 24px 0; }
+.section-title {
+  font-size: 22px; font-weight: 700; color: var(--text);
+  margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+
+/* ===== CATEGORY CARDS ===== */
+.category-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;
+}
+.cat-card {
+  background: var(--card); border-radius: var(--radius); padding: 20px 16px;
+  text-align: center; cursor: pointer; transition: all .25s;
+  border: 2px solid transparent; box-shadow: var(--shadow);
+}
+.cat-card:hover {
+  border-color: var(--green); transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.cat-card.active { border-color: var(--green); background: var(--green-pale); }
+.cat-icon { font-size: 36px; display: block; margin-bottom: 10px; }
+.cat-name { font-size: 12px; font-weight: 600; color: var(--text); font-family: 'Noto Sans Tamil', sans-serif; }
+.cat-count { font-size: 11px; color: var(--text-light); margin-top: 4px; }
+
+/* ===== PRODUCTS GRID ===== */
+.products-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; gap: 12px; flex-wrap: wrap;
+}
+.filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-tab {
+  padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 600;
+  border: 1.5px solid var(--border); background: white; cursor: pointer;
+  transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.filter-tab.active, .filter-tab:hover {
+  background: var(--green); color: white; border-color: var(--green);
+}
+
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;
+}
+
+.product-card {
+  background: white; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); transition: all .25s; position: relative;
+  border: 1.5px solid transparent;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: #d0e8d8; }
+
+.product-img {
+  width: 100%; height: 160px; object-fit: cover;
+  background: var(--green-pale); display: flex; align-items: center;
+  justify-content: center; font-size: 52px;
+}
+.out-of-stock-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); display: flex; align-items: center;
+  justify-content: center; border-radius: var(--radius);
+}
+.out-of-stock-badge {
+  background: var(--red); color: white; padding: 8px 16px;
+  border-radius: 6px; font-size: 12px; font-weight: 700;
+  font-family: 'Noto Sans Tamil', sans-serif;
+}
+
+.product-body { padding: 14px; }
+.product-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; font-family: 'Noto Sans Tamil', sans-serif; }
+.product-name-en { font-size: 11px; color: var(--text-light); margin-bottom: 8px; }
+.product-cat { font-size: 10px; background: var(--green-pale); color: var(--green); padding: 2px 8px; border-radius: 50px; display: inline-block; margin-bottom: 8px; }
+.product-price { font-size: 18px; font-weight: 800; color: var(--green); }
+.product-price span { font-size: 12px; font-weight: 400; color: var(--text-light); }
+
+.product-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-add-cart {
+  flex: 1; background: var(--green); color: white; border: none;
+  padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.btn-add-cart:hover { background: #145a2e; }
+.btn-add-cart:disabled { background: #ccc; cursor: not-allowed; }
+
+.qty-control { display: flex; align-items: center; gap: 6px; flex: 1; }
+.qty-btn {
+  width: 28px; height: 28px; border-radius: 6px; border: 1.5px solid var(--green);
+  background: white; color: var(--green); font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-weight: 700; transition: all .2s;
+}
+.qty-btn:hover { background: var(--green); color: white; }
+.qty-num { flex: 1; text-align: center; font-weight: 700; font-size: 14px; }
+
+/* ===== DISCOUNT BADGE ===== */
+.discount-tag {
+  position: absolute; top: 10px; right: 10px; background: var(--red);
+  color: white; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700;
+}
+.offer-tag {
+  position: absolute; top: 10px; left: 10px; background: var(--orange);
+  color: white; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700;
+}
+
+/* ===== CART SIDEBAR ===== */
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-sidebar {
+  position: fixed; top: 0; right: -420px; width: 400px; height: 100%;
+  background: white; z-index: 201; transition: right .3s ease;
+  display: flex; flex-direction: column; box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+}
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+  background: var(--green); color: white; padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-header h2 { font-size: 18px; font-weight: 700; font-family: 'Noto Sans Tamil', sans-serif; }
+.close-btn { background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+
+.cart-items { flex: 1; overflow-y: auto; padding: 16px; }
+.cart-empty { text-align: center; padding: 60px 20px; color: var(--text-light); }
+.cart-empty .emoji { font-size: 60px; display: block; margin-bottom: 12px; }
+
+.cart-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border: 1.5px solid var(--border); border-radius: 10px; margin-bottom: 10px;
+}
+.cart-item-img { font-size: 32px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: var(--green-pale); border-radius: 8px; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: 13px; font-weight: 600; font-family: 'Noto Sans Tamil', sans-serif; }
+.cart-item-price { font-size: 14px; font-weight: 700; color: var(--green); }
+.cart-item-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cart-item-qty button { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--green); background: white; color: var(--green); cursor: pointer; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+.cart-item-qty button:hover { background: var(--green); color: white; }
+.remove-item { background: none; border: none; color: var(--red); cursor: pointer; font-size: 16px; }
+
+.cart-footer { padding: 16px; border-top: 2px solid var(--border); }
+.cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.cart-total .amount { color: var(--green); font-size: 20px; }
+.btn-checkout {
+  width: 100%; background: var(--green); color: white; border: none;
+  padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.btn-checkout:hover { background: #145a2e; }
+
+/* ===== CHECKOUT PAGE ===== */
+.checkout-container { max-width: 800px; margin: 0 auto; padding: 32px 24px; }
+.checkout-title { font-size: 24px; font-weight: 800; margin-bottom: 28px; color: var(--green); font-family: 'Noto Sans Tamil', sans-serif; }
+.checkout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.form-section { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.form-section h3 { font-size: 15px; font-weight: 700; margin-bottom: 16px; color: var(--green); border-bottom: 2px solid var(--green-pale); padding-bottom: 10px; font-family: 'Noto Sans Tamil', sans-serif; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 6px; color: var(--text-light); font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
+  border-radius: 8px; font-size: 13px; outline: none;
+  transition: border-color .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+.payment-options { display: flex; flex-direction: column; gap: 10px; }
+.payment-option {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  border: 2px solid var(--border); border-radius: 10px; cursor: pointer; transition: all .2s;
+}
+.payment-option.selected { border-color: var(--green); background: var(--green-pale); }
+.payment-option input[type=radio] { width: 16px; height: 16px; accent-color: var(--green); }
+.payment-icon { font-size: 22px; }
+.payment-label { font-size: 13px; font-weight: 600; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+
+.order-summary { background: white; border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.order-summary h3 { font-size: 15px; font-weight: 700; margin-bottom: 14px; color: var(--green); font-family: 'Noto Sans Tamil', sans-serif; }
+.order-item { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.order-item:last-child { border: none; font-weight: 700; font-size: 15px; }
+.place-order-btn {
+  width: 100%; background: var(--green); color: white; border: none;
+  padding: 16px; border-radius: 10px; font-size: 16px; font-weight: 700;
+  cursor: pointer; margin-top: 20px; transition: all .2s;
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.place-order-btn:hover { background: #145a2e; transform: translateY(-2px); }
+
+/* ===== ORDER SUCCESS ===== */
+.success-page {
+  display: none; max-width: 500px; margin: 60px auto; text-align: center; padding: 40px 24px;
+  background: white; border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.success-page.show { display: block; }
+.success-icon { font-size: 72px; display: block; margin-bottom: 16px; animation: bounce .6s ease; }
+@keyframes bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+.success-page h2 { font-size: 22px; font-weight: 700; color: var(--green); font-family: 'Noto Sans Tamil', sans-serif; }
+.success-page p { color: var(--text-light); font-size: 14px; margin: 10px 0 24px; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+
+/* ===== ADMIN LOGIN ===== */
+.admin-login-page {
+  min-height: 100vh; background: linear-gradient(135deg, var(--green) 0%, #0f4a28 100%);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.login-card {
+  background: white; border-radius: 20px; padding: 48px 40px;
+  width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.login-logo { text-align: center; margin-bottom: 32px; }
+.login-logo .logo-icon { width: 64px; height: 64px; background: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 12px; }
+.login-logo h2 { font-size: 20px; font-weight: 800; color: var(--green); font-family: 'Noto Sans Tamil', sans-serif; }
+.login-logo p { color: var(--text-light); font-size: 13px; margin-top: 4px; }
+.login-error { background: var(--red-light); border: 1px solid var(--red); color: var(--red); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; display: none; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+.login-error.show { display: block; }
+.login-btn {
+  width: 100%; background: var(--green); color: white; border: none;
+  padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.login-btn:hover { background: #145a2e; }
+.login-hint { background: var(--green-pale); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--text-light); margin-top: 16px; text-align: center; }
+
+/* ===== ADMIN DASHBOARD ===== */
+.admin-layout { display: flex; min-height: 100vh; }
+
+.admin-sidebar {
+  width: 250px; background: var(--green); color: white;
+  flex-shrink: 0; display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.admin-brand { padding: 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+.admin-brand h2 { font-size: 16px; font-weight: 700; font-family: 'Noto Sans Tamil', sans-serif; }
+.admin-brand p { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+
+.admin-nav { padding: 16px 12px; flex: 1; }
+.admin-nav-item {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500;
+  margin-bottom: 4px; transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+  color: rgba(255,255,255,0.8);
+}
+.admin-nav-item:hover, .admin-nav-item.active { background: rgba(255,255,255,0.18); color: white; }
+.admin-nav-item .nav-icon { font-size: 16px; }
+
+.admin-logout {
+  padding: 16px 12px; border-top: 1px solid rgba(255,255,255,0.15);
+}
+.logout-btn {
+  width: 100%; background: rgba(255,255,255,0.1); color: white; border: none;
+  padding: 10px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  font-weight: 600; transition: all .2s; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.logout-btn:hover { background: var(--red); }
+
+.admin-main { flex: 1; padding: 32px; background: var(--bg); overflow-y: auto; }
+.admin-main-header { margin-bottom: 28px; }
+.admin-main-header h1 { font-size: 22px; font-weight: 800; font-family: 'Noto Sans Tamil', sans-serif; }
+.admin-main-header p { color: var(--text-light); font-size: 13px; margin-top: 4px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 16px; margin-bottom: 28px; }
+.stat-card {
+  background: white; border-radius: var(--radius); padding: 20px;
+  box-shadow: var(--shadow); border-left: 4px solid var(--green);
+}
+.stat-card.yellow { border-color: var(--yellow); }
+.stat-card.red { border-color: var(--red); }
+.stat-card.orange { border-color: var(--orange); }
+.stat-icon { font-size: 28px; margin-bottom: 8px; }
+.stat-value { font-size: 28px; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 12px; color: var(--text-light); font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+
+.admin-panel { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+.admin-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.admin-panel-header h2 { font-size: 17px; font-weight: 700; font-family: 'Noto Sans Tamil', sans-serif; }
+.btn-add {
+  background: var(--green); color: white; border: none; padding: 10px 20px;
+  border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; gap: 6px; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.btn-add:hover { background: #145a2e; }
+
+/* ===== TABLE ===== */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: var(--green-pale); color: var(--green); text-align: left;
+  padding: 12px 14px; font-size: 12px; font-weight: 700; white-space: nowrap;
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:hover td { background: var(--bg); }
+.status-badge {
+  padding: 3px 10px; border-radius: 50px; font-size: 11px; font-weight: 600;
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif;
+}
+.status-badge.available { background: var(--green-pale); color: var(--green); }
+.status-badge.outofstock { background: var(--red-light); color: var(--red); }
+
+.tbl-btn {
+  padding: 5px 10px; border-radius: 6px; border: none; cursor: pointer;
+  font-size: 12px; font-weight: 600; transition: all .2s; margin-right: 4px;
+}
+.tbl-edit { background: var(--yellow-light); color: #b8860b; }
+.tbl-edit:hover { background: var(--yellow); }
+.tbl-delete { background: var(--red-light); color: var(--red); }
+.tbl-delete:hover { background: var(--red); color: white; }
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 300;
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: white; border-radius: 20px; padding: 32px; width: 100%; max-width: 520px;
+  max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.modal h2 { font-size: 18px; font-weight: 700; margin-bottom: 24px; color: var(--green); font-family: 'Noto Sans Tamil', sans-serif; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.btn-save { flex: 1; background: var(--green); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+.btn-cancel { background: var(--bg); color: var(--text); border: none; padding: 12px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.img-preview { width: 80px; height: 80px; border-radius: 10px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 8px; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--green); color: white; margin-top: 60px; padding: 40px 24px 20px;
+}
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px; }
+.footer h3 { font-size: 14px; font-weight: 700; margin-bottom: 14px; color: var(--yellow); font-family: 'Noto Sans Tamil', sans-serif; }
+.footer p, .footer a { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.8; text-decoration: none; display: block; font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; }
+.footer a:hover { color: var(--yellow); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 16px; font-size: 12px; color: rgba(255,255,255,0.5); text-align: center; }
+.whatsapp-btn {
+  position: fixed; bottom: 24px; right: 24px; z-index: 99;
+  width: 54px; height: 54px; background: #25d366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 26px;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5); cursor: pointer;
+  transition: all .2s; text-decoration: none;
+}
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--green); color: white; padding: 12px 24px; border-radius: 50px;
+  font-size: 13px; font-weight: 600; z-index: 999; opacity: 0; transition: all .3s;
+  font-family: 'Noto Sans Tamil', 'Poppins', sans-serif; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .nav-links { display: none; }
+  .hero-visual { display: none; }
+  .hero-inner { flex-direction: column; }
+  .checkout-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .admin-sidebar { width: 200px; }
+  .admin-main { padding: 20px 16px; }
+  .cart-sidebar { width: 100%; right: -100%; }
+  .search-bar { display: none; }
+}
+@media(max-width:480px){
+  .admin-layout { flex-direction: column; }
+  .admin-sidebar { width: 100%; height: auto; position: static; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+.fade-in { animation: fadeIn .4s ease forwards; }
+
+.product-card { animation: fadeIn .35s ease both; }
+.product-card:nth-child(2) { animation-delay:.05s }
+.product-card:nth-child(3) { animation-delay:.1s }
+.product-card:nth-child(4) { animation-delay:.15s }
+.product-card:nth-child(5) { animation-delay:.2s }
+.product-card:nth-child(6) { animation-delay:.25s }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- WHATSAPP BUTTON -->
+<a class="whatsapp-btn" href="https://wa.me/918428543189?text=வணக்கம்! மாலிகை கடையில் ஆர்டர் செய்ய விரும்புகிறேன்." target="_blank" title="WhatsApp Order">💬</a>
+
+<!-- =================== CUSTOMER PAGES =================== -->
+<div id="customerSection">
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="navbar-inner">
+      <div class="brand" onclick="showPage('home')">
+        <div class="brand-icon">🛒</div>
+        <div class="brand-name">மாலிகை கடை <span>Fresh Grocery Store</span></div>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a onclick="showPage('home');setActiveNav(this)">முகப்பு</a></li>
+        <li><a onclick="filterByCategory('உணவு பொருட்கள்');setActiveNav(this)">🍚 உணவு</a></li>
+        <li><a onclick="filterByCategory('தனிநபர் பராமரிப்பு');setActiveNav(this)">🪥 தனிநபர்</a></li>
+        <li><a onclick="filterByCategory('ஸ்நாக்ஸ்');setActiveNav(this)">🍟 ஸ்நாக்ஸ்</a></li>
+        <li><a onclick="filterByCategory('பானங்கள்');setActiveNav(this)">🥤 பானங்கள்</a></li>
+        <li><a onclick="filterByCategory('வீட்டு பொருட்கள்');setActiveNav(this)">🧴 வீடு</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="தேடுக... Search" oninput="searchProducts()">
+        </div>
+        <button class="cart-btn" onclick="toggleCart()">
+          🛒 வண்டி
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="admin-link" onclick="showPage('adminLogin')">⚙ Admin</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page" style="display:block">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>உங்கள் <span>மாலிகை கடை</span> இங்கே வருகிறது!</h1>
+          <p>புதிய மளிகை பொருட்கள், சிறந்த தரம், சரியான விலை. இப்போதே ஷாப்பிங் தொடங்குங்கள்!</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">இப்போதே வாங்குங்கள் 🛒</button>
+            <button class="btn-outline" onclick="filterByCategory('all')">எல்லாவற்றையும் பாருங்கள்</button>
+          </div>
+          <div class="hero-badges">
+            <span class="badge">✅ புதிய பொருட்கள்</span>
+            <span class="badge">🚚 விரைவான டெலிவரி</span>
+            <span class="badge">💳 UPI / COD</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card"><span class="emoji">🍚</span><div class="label">உணவு பொருட்கள்</div><div class="count" id="heroFoodCount">5+</div></div>
+          <div class="hero-card"><span class="emoji">🪥</span><div class="label">தனிநபர் பராமரிப்பு</div><div class="count" id="heroCareCount">3+</div></div>
+          <div class="hero-card"><span class="emoji">🍟</span><div class="label">ஸ்நாக்ஸ்</div><div class="count" id="heroSnackCount">3+</div></div>
+          <div class="hero-card"><span class="emoji">🥤</span><div class="label">பானங்கள்</div><div class="count" id="heroBevCount">3+</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offers Strip -->
+    <div class="offers-strip">
+      <span style="font-weight:800;color:#1a6b3a;white-space:nowrap">🔥 சலுகைகள்:</span>
+      <div class="offer-ticker" id="offerTicker">
+        <span class="offer-item">🌾 அரிசி 5kg மேல் வாங்கினால் 10% தள்ளுபடி!</span>
+        <span class="offer-item">🧴 வீட்டு பொருட்கள் 2 வாங்கினால் 1 இலவசம்!</span>
+        <span class="offer-item">🥤 பானங்கள் 3 வாங்கினால் ₹20 தள்ளுபடி!</span>
+        <span class="offer-item">🍪 ஸ்நாக்ஸ் combo pack ₹50 மட்டுமே!</span>
+        <span class="offer-item">🌾 அரிசி 5kg மேல் வாங்கினால் 10% தள்ளுபடி!</span>
+        <span class="offer-item">🧴 வீட்டு பொருட்கள் 2 வாங்கினால் 1 இலவசம்!</span>
+        <span class="offer-item">🥤 பானங்கள் 3 வாங்கினால் ₹20 தள்ளுபடி!</span>
+        <span class="offer-item">🍪 ஸ்நாக்ஸ் combo pack ₹50 மட்டுமே!</span>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section">
+      <div class="section-title">🗂️ வகைகள் - Categories</div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </div>
+
+    <!-- Products -->
+    <div class="section" id="productsSection" style="padding-bottom:48px">
+      <div class="section-title">🛍️ பொருட்கள் - Products</div>
+      <div class="products-header">
+        <div class="filter-tabs" id="filterTabs"></div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-grid">
+          <div>
+            <h3>🛒 மாலிகை கடை</h3>
+            <p>உங்கள் நம்பகமான டிஜிட்டல் மளிகைக் கடை. புதிய பொருட்கள், சரியான விலை, வேகமான டெலிவரி.</p>
+            <p style="margin-top:10px">📍 புதுச்சேரி, தமிழ்நாடு</p>
+            <p>📞 +91 98765 43210</p>
+          </div>
+          <div>
+            <h3>வகைகள்</h3>
+            <a onclick="filterByCategory('உணவு பொருட்கள்')">🍚 உணவு பொருட்கள்</a>
+            <a onclick="filterByCategory('தனிநபர் பராமரிப்பு')">🪥 தனிநபர் பராமரிப்பு</a>
+            <a onclick="filterByCategory('ஸ்நாக்ஸ்')">🍟 ஸ்நாக்ஸ்</a>
+            <a onclick="filterByCategory('பானங்கள்')">🥤 பானங்கள்</a>
+            <a onclick="filterByCategory('வீட்டு பொருட்கள்')">🧴 வீட்டு பொருட்கள்</a>
+          </div>
+          <div>
+            <h3>தொடர்பு</h3>
+            <a href="https://wa.me/918428543189" target="_blank">💬 WhatsApp ஆர்டர்</a>
+            <a href="mailto:maligaistore@gmail.com">📧 maligaistore@gmail.com</a>
+            <a>🕐 காலை 8 - இரவு 10</a>
+            <p style="margin-top:12px;font-size:11px">🔒 Admin: <span style="cursor:pointer;text-decoration:underline" onclick="showPage('adminLogin')">உள்நுழைக</span></p>
+          </div>
+        </div>
+        <div class="footer-bottom">© 2025 மாலிகை கடை. All rights reserved. Made with ❤️ in Puducherry.</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="checkoutPage" class="page" style="display:none">
+    <div class="checkout-container">
+      <button onclick="showPage('home')" style="background:none;border:none;color:var(--green);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:16px">← திரும்பு / Back</button>
+      <h1 class="checkout-title">💳 ஆர்டர் செய்யுங்கள்</h1>
+      <div id="orderSuccessMsg" class="success-page">
+        <span class="success-icon">✅</span>
+        <h2>ஆர்டர் வெற்றிகரமாக பதிவாகியுள்ளது!</h2>
+        <p>உங்கள் ஆர்டர் விரைவில் டெலிவரி செய்யப்படும். நன்றி! 🙏</p>
+        <button class="btn-primary" onclick="showPage('home');clearCart()">முகப்புக்கு திரும்பு</button>
+      </div>
+      <div id="checkoutForm">
+        <div class="checkout-grid">
+          <div>
+            <div class="form-section">
+              <h3>📦 டெலிவரி விவரங்கள்</h3>
+              <div class="form-group">
+                <label>பெயர் (Name)</label>
+                <input type="text" id="custName" placeholder="உங்கள் பெயர்">
+              </div>
+              <div class="form-group">
+                <label>மொபைல் எண் (Mobile)</label>
+                <input type="tel" id="custPhone" placeholder="9876543210">
+              </div>
+              <div class="form-group">
+                <label>முகவரி (Address)</label>
+                <textarea id="custAddress" rows="3" placeholder="வீடு எண், தெரு, ஊர்..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>பிக்கப் நேரம் (Preferred Time)</label>
+                <select id="custTime">
+                  <option>காலை 8am - 12pm</option>
+                  <option>மதியம் 12pm - 5pm</option>
+                  <option>மாலை 5pm - 9pm</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-section" style="margin-top:16px">
+              <h3>💳 பணம் செலுத்துதல்</h3>
+              <div class="payment-options" id="paymentOptions">
+                <label class="payment-option selected">
+                  <input type="radio" name="payment" value="cod" checked>
+                  <span class="payment-icon">💵</span>
+                  <div>
+                    <div class="payment-label">கையில் பணம் (Cash on Delivery)</div>
+                    <div style="font-size:11px;color:var(--text-light)">டெலிவரியில் பணம் கொடுங்கள்</div>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="upi">
+                  <span class="payment-icon">📱</span>
+                  <div>
+                    <div class="payment-label">UPI / Online Payment</div>
+                    <div style="font-size:11px;color:var(--text-light)">PhonePe, GPay, Paytm</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="order-summary">
+              <h3>🛍️ ஆர்டர் சுருக்கம்</h3>
+              <div id="orderSummaryItems"></div>
+              <button class="place-order-btn" onclick="placeOrder()">ஆர்டர் செய்யுங்கள் ✅</button>
+              <p style="font-size:11px;color:var(--text-light);text-align:center;margin-top:10px">🔒 Secured Payment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 வண்டி (Cart)</h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>மொத்தம் (Total)</span>
+      <span class="amount" id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="goToCheckout()">ஆர்டர் செய்யுங்கள் →</button>
+  </div>
+</div>
+
+<!-- =================== ADMIN PAGES =================== -->
+<!-- ADMIN LOGIN -->
+<div id="adminLoginPage" class="page" style="display:none">
+  <div class="admin-login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="logo-icon">⚙️</div>
+        <h2>Admin உள்நுழைவு</h2>
+        <p>மாலிகை கடை நிர்வாகம்</p>
+      </div>
+      <div class="login-error" id="loginError">❌ தவறான username அல்லது password!</div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="adminUser" placeholder="admin" onkeyup="if(event.key==='Enter')adminLogin()">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="adminPass" placeholder="••••••••" onkeyup="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="login-btn" onclick="adminLogin()">உள்நுழை →</button>
+      <p style="text-align:center;margin-top:14px"><a onclick="showPage('home')" style="color:var(--green);cursor:pointer;font-size:13px">← கடைக்கு திரும்பு</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboardPage" class="page" style="display:none">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <div style="font-size:20px;margin-bottom:6px">🏪</div>
+        <h2>மாலிகை Admin</h2>
+        <p>Store Management</p>
+      </div>
+      <nav class="admin-nav">
+        <div class="admin-nav-item active" onclick="showAdminSection('dashboard');setAdminNav(this)"><span class="nav-icon">📊</span> Dashboard</div>
+        <div class="admin-nav-item" onclick="showAdminSection('products');setAdminNav(this)"><span class="nav-icon">📦</span> பொருட்கள் / Products</div>
+        <div class="admin-nav-item" onclick="showAdminSection('orders');setAdminNav(this)"><span class="nav-icon">🧾</span> ஆர்டர்கள் / Orders</div>
+        <div class="admin-nav-item" onclick="showAdminSection('stock');setAdminNav(this)"><span class="nav-icon">📉</span> Stock Status</div>
+        <div class="admin-nav-item" onclick="showPage('home')"><span class="nav-icon">🏪</span> கடை பார்க்க</div>
+      </nav>
+      <div class="admin-logout">
+        <button class="logout-btn" onclick="adminLogout()">🚪 வெளியேறு (Logout)</button>
+      </div>
+    </aside>
+    <main class="admin-main">
+      <!-- Dashboard Section -->
+      <div id="sec-dashboard">
+        <div class="admin-main-header">
+          <h1>📊 Dashboard</h1>
+          <p>மாலிகை கடை நிர்வாக கட்டுப்பாடு</p>
+        </div>
+        <div class="stats-grid" id="dashStats"></div>
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>📦 சமீபத்திய பொருட்கள்</h2>
+            <button class="btn-add" onclick="showAdminSection('products');setAdminNav(document.querySelectorAll('.admin-nav-item')[1])">எல்லாம் பார்க்க →</button>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>பெயர்</th><th>வகை</th><th>விலை</th><th>அளவு</th><th>நிலை</th></tr></thead>
+            <tbody id="dashProductTable"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <!-- Products Section -->
+      <div id="sec-products" style="display:none">
+        <div class="admin-main-header">
+          <h1>📦 பொருட்கள் நிர்வாகம்</h1>
+          <p>Add, edit, delete and manage all products</p>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-header">
+            <h2>அனைத்து பொருட்கள்</h2>
+            <button class="btn-add" onclick="openProductModal()">➕ புதிய பொருள்</button>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Emoji</th><th>பெயர் (Tamil)</th><th>ஆங்கிலம்</th><th>வகை</th><th>விலை</th><th>அளவு</th><th>நிலை</th><th>செயல்கள்</th></tr></thead>
+            <tbody id="adminProductTable"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <!-- Orders Section -->
+      <div id="sec-orders" style="display:none">
+        <div class="admin-main-header">
+          <h1>🧾 ஆர்டர்கள்</h1>
+          <p>Customer order management</p>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-header"><h2>ஆர்டர் பட்டியல்</h2></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>#</th><th>பெயர்</th><th>மொபைல்</th><th>மொத்தம்</th><th>பணம்</th><th>நேரம்</th><th>நிலை</th></tr></thead>
+            <tbody id="ordersTable"></tbody>
+          </table></div>
+        </div>
+      </div>
+      <!-- Stock Section -->
+      <div id="sec-stock" style="display:none">
+        <div class="admin-main-header">
+          <h1>📉 Stock நிலை</h1>
+          <p>Low stock and out-of-stock alerts</p>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-header"><h2>Stock அறிக்கை</h2></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Emoji</th><th>பெயர்</th><th>அளவு</th><th>நிலை</th><th>செயல்</th></tr></thead>
+            <tbody id="stockTable"></tbody>
+          </table></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+  <div class="modal">
+    <h2 id="modalTitle">➕ புதிய பொருள் சேர்க்கவும்</h2>
+    <div style="text-align:center;margin-bottom:16px">
+      <div id="imgPreviewBox" style="width:110px;height:110px;border-radius:14px;background:var(--green-pale);border:2px dashed var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;overflow:hidden;cursor:pointer;" onclick="document.getElementById('pImageFile').click()">
+        <img id="imgPreviewImg" src="" alt="" style="width:100%;height:100%;object-fit:cover;display:none;border-radius:12px;">
+        <span id="imgPreviewPlaceholder" style="font-size:13px;color:var(--green);text-align:center;padding:8px;line-height:1.6">📷<br>படம் தேர்வு செய்க</span>
+      </div>
+      <input type="file" id="pImageFile" accept="image/*" style="display:none" onchange="previewImage(this)">
+      <button type="button" onclick="document.getElementById('pImageFile').click()" style="background:var(--green);color:white;border:none;padding:7px 18px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;">📁 படம் Upload செய்க</button>
+      <div style="font-size:11px;color:var(--text-light);margin-top:6px">JPG, PNG, WEBP</div>
+    </div>
+    <div class="form-group">
+      <label>பெயர் - Tamil</label>
+      <input type="text" id="pNameTa" placeholder="அரிசி">
+    </div>
+    <div class="form-group">
+      <label>Name - English</label>
+      <input type="text" id="pNameEn" placeholder="Rice">
+    </div>
+    <div class="form-group">
+      <label>வகை (Category)</label>
+      <select id="pCategory">
+        <option>உணவு பொருட்கள்</option>
+        <option>தனிநபர் பராமரிப்பு</option>
+        <option>ஸ்நாக்ஸ்</option>
+        <option>பானங்கள்</option>
+        <option>வீட்டு பொருட்கள்</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>விலை (Price ₹)</label>
+      <input type="number" id="pPrice" placeholder="50" min="0">
+    </div>
+    <div class="form-group">
+      <label>அலகு (Unit)</label>
+      <input type="text" id="pUnit" placeholder="kg / litre / piece">
+    </div>
+    <div class="form-group">
+      <label>அளவு (Quantity)</label>
+      <input type="number" id="pQty" placeholder="100" min="0">
+    </div>
+    <div class="form-group">
+      <label>தள்ளுபடி % (Discount)</label>
+      <input type="number" id="pDiscount" placeholder="0" min="0" max="100">
+    </div>
+    <div class="form-group">
+      <label>நிலை (Status)</label>
+      <select id="pStatus">
+        <option value="available">கிடைக்கும் (Available)</option>
+        <option value="outofstock">இல்லை (Out of Stock)</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">ரத்து</button>
+      <button class="btn-save" id="modalSaveBtn" onclick="saveProduct()">சேமி ✅</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// IMAGE UPLOAD
+// ============================================================
+let currentImgData = '';
+function previewImage(input) {
+  if(!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  if(file.size > 5 * 1024 * 1024) { showToast('⚠️ படம் 5MB-ஐ விட சிறியதாக இருக்க வேண்டும்!'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    currentImgData = e.target.result;
+    document.getElementById('imgPreviewImg').src = currentImgData;
+    document.getElementById('imgPreviewImg').style.display = 'block';
+    document.getElementById('imgPreviewPlaceholder').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ============================================================
+// DATA STORE  (localStorage-backed for Vercel deployment)
+// ============================================================
+const DEFAULT_PRODUCTS = [
+  // Food
+  {id:1,emoji:'🌾',nameTa:'அரிசி',nameEn:'Rice',category:'உணவு பொருட்கள்',price:65,unit:'kg',qty:150,discount:10,status:'available'},
+  {id:2,emoji:'🫘',nameTa:'தூவரம் பருப்பு',nameEn:'Toor Dal',category:'உணவு பொருட்கள்',price:120,unit:'kg',qty:80,discount:0,status:'available'},
+  {id:3,emoji:'🫙',nameTa:'கடலை எண்ணெய்',nameEn:'Groundnut Oil',category:'உணவு பொருட்கள்',price:180,unit:'litre',qty:50,discount:5,status:'available'},
+  {id:4,emoji:'🧅',nameTa:'வெங்காயம்',nameEn:'Onion',category:'உணவு பொருட்கள்',price:40,unit:'kg',qty:200,discount:0,status:'available'},
+  {id:5,emoji:'🧄',nameTa:'பூண்டு',nameEn:'Garlic',category:'உணவு பொருட்கள்',price:80,unit:'kg',qty:30,discount:0,status:'available'},
+  // Personal Care
+  {id:6,emoji:'🦷',nameTa:'பற்பசை',nameEn:'Toothpaste',category:'தனிநபர் பராமரிப்பு',price:65,unit:'piece',qty:100,discount:0,status:'available'},
+  {id:7,emoji:'🧼',nameTa:'சோப்பு',nameEn:'Soap',category:'தனிநபர் பராமரிப்பு',price:35,unit:'piece',qty:200,discount:10,status:'available'},
+  {id:8,emoji:'🧴',nameTa:'ஷாம்பு',nameEn:'Shampoo',category:'தனிநபர் பராமரிப்பு',price:150,unit:'bottle',qty:60,discount:0,status:'available'},
+  // Snacks
+  {id:9,emoji:'🍟',nameTa:'சிப்ஸ்',nameEn:'Chips',category:'ஸ்நாக்ஸ்',price:20,unit:'pack',qty:300,discount:0,status:'available'},
+  {id:10,emoji:'🍪',nameTa:'பிஸ்கட்',nameEn:'Biscuit',category:'ஸ்நாக்ஸ்',price:30,unit:'pack',qty:250,discount:5,status:'available'},
+  {id:11,emoji:'🍬',nameTa:'மிட்டாய்',nameEn:'Candy',category:'ஸ்நாக்ஸ்',price:10,unit:'pack',qty:0,discount:0,status:'outofstock'},
+  // Beverages
+  {id:12,emoji:'🍵',nameTa:'டீ தூள்',nameEn:'Tea Powder',category:'பானங்கள்',price:90,unit:'pack',qty:120,discount:0,status:'available'},
+  {id:13,emoji:'☕',nameTa:'காபி பொடி',nameEn:'Coffee Powder',category:'பானங்கள்',price:110,unit:'pack',qty:80,discount:0,status:'available'},
+  {id:14,emoji:'🧃',nameTa:'மாம்பழ ஜூஸ்',nameEn:'Mango Juice',category:'பானங்கள்',price:45,unit:'pack',qty:90,discount:15,status:'available'},
+  // Household
+  {id:15,emoji:'🫧',nameTa:'டிட்டர்ஜென்ட்',nameEn:'Detergent',category:'வீட்டு பொருட்கள்',price:75,unit:'kg',qty:100,discount:0,status:'available'},
+  {id:16,emoji:'🧹',nameTa:'கிளீனிங் லிக்விட்',nameEn:'Cleaning Liquid',category:'வீட்டு பொருட்கள்',price:55,unit:'bottle',qty:70,discount:0,status:'available'},
+];
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem('maligai_products');
+    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  } catch(e) { return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS)); }
+}
+function saveProducts() {
+  try { localStorage.setItem('maligai_products', JSON.stringify(products)); } catch(e) {}
+}
+function loadOrders() {
+  try {
+    const saved = localStorage.getItem('maligai_orders');
+    return saved ? JSON.parse(saved) : [];
+  } catch(e) { return []; }
+}
+function saveOrders() {
+  try { localStorage.setItem('maligai_orders', JSON.stringify(orders)); } catch(e) {}
+}
+function loadNextId() {
+  try {
+    const saved = localStorage.getItem('maligai_nextId');
+    return saved ? parseInt(saved) : 17;
+  } catch(e) { return 17; }
+}
+function saveNextId() {
+  try { localStorage.setItem('maligai_nextId', String(nextId)); } catch(e) {}
+}
+
+let products = loadFromStorage();
+let nextId = loadNextId();
+let orders = loadOrders();
+let cart = [];
+let editingId = null;
+let currentFilter = 'all';
+
+const categories = [
+  {name:'உணவு பொருட்கள்', emoji:'🍚', en:'Food Items'},
+  {name:'தனிநபர் பராமரிப்பு', emoji:'🪥', en:'Personal Care'},
+  {name:'ஸ்நாக்ஸ்', emoji:'🍟', en:'Snacks'},
+  {name:'பானங்கள்', emoji:'🥤', en:'Beverages'},
+  {name:'வீட்டு பொருட்கள்', emoji:'🧴', en:'Household'},
+];
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+function showPage(p) {
+  // Hide everything first
+  document.getElementById('customerSection').style.display = 'none';
+  document.getElementById('adminLoginPage').style.display  = 'none';
+  document.getElementById('adminDashboardPage').style.display = 'none';
+  document.getElementById('homePage').style.display     = 'none';
+  document.getElementById('checkoutPage').style.display = 'none';
+
+  if (p === 'home') {
+    document.getElementById('customerSection').style.display = 'block';
+    document.getElementById('homePage').style.display = 'block';
+  } else if (p === 'checkout') {
+    document.getElementById('customerSection').style.display = 'block';
+    document.getElementById('checkoutPage').style.display = 'block';
+    renderOrderSummary();
+  } else if (p === 'adminLogin') {
+    document.getElementById('adminLoginPage').style.display = 'block';
+  } else if (p === 'adminDashboard') {
+    document.getElementById('adminDashboardPage').style.display = 'block';
+    renderAdminDashboard();
+  }
+  window.scrollTo(0, 0);
+}
+
+// ============================================================
+// RENDER CUSTOMER
+// ============================================================
+function renderCategories() {
+  const grid = document.getElementById('categoryGrid');
+  grid.innerHTML = `<div class="cat-card ${currentFilter==='all'?'active':''}" onclick="filterByCategory('all')">
+    <span class="cat-icon">🛒</span><div class="cat-name">எல்லாம்</div><div class="cat-count">${products.length} பொருட்கள்</div>
+  </div>` + categories.map(c=>{
+    const count = products.filter(p=>p.category===c.name).length;
+    return `<div class="cat-card ${currentFilter===c.name?'active':''}" onclick="filterByCategory('${c.name}')">
+      <span class="cat-icon">${c.emoji}</span><div class="cat-name">${c.name}</div><div class="cat-count">${count} பொருட்கள்</div>
+    </div>`;
+  }).join('');
+}
+
+function renderFilterTabs() {
+  const tabs = document.getElementById('filterTabs');
+  tabs.innerHTML = `<button class="filter-tab ${currentFilter==='all'?'active':''}" onclick="filterByCategory('all')">எல்லாம்</button>`+
+    categories.map(c=>`<button class="filter-tab ${currentFilter===c.name?'active':''}" onclick="filterByCategory('${c.name}')">${c.emoji} ${c.name}</button>`).join('');
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById('productsGrid');
+  if(!list.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-light)"><span style="font-size:48px;display:block;margin-bottom:12px">🔍</span>பொருட்கள் எதுவும் கிடைக்கவில்லை</div>'; return; }
+  grid.innerHTML = list.map(p => {
+    const discPrice = p.discount ? Math.round(p.price*(1-p.discount/100)) : p.price;
+    const inCart = cart.find(c=>c.id===p.id);
+    const outOfStock = p.status==='outofstock' || p.qty===0;
+    return `<div class="product-card">
+      ${p.discount?`<span class="discount-tag">${p.discount}% OFF</span>`:''}
+      <div class="product-img" style="position:relative;overflow:hidden">
+        ${p.imgData
+          ? `<img src="${p.imgData}" alt="${p.nameTa}" style="width:100%;height:100%;object-fit:cover;">`
+          : `<span style="font-size:52px">${p.emoji||'🛒'}</span>`}
+      </div>
+      ${outOfStock?`<div class="out-of-stock-overlay"><div class="out-of-stock-badge">பொருள் இல்லை ❌</div></div>`:''}
+      <div class="product-body">
+        <div class="product-name">${p.nameTa}</div>
+        <div class="product-name-en">${p.nameEn}</div>
+        <div class="product-cat">${p.category}</div>
+        <div class="product-price">₹${discPrice} <span>/ ${p.unit}</span>
+          ${p.discount?`<span style="text-decoration:line-through;color:var(--text-light);font-size:12px;font-weight:400;margin-left:4px">₹${p.price}</span>`:''}
+        </div>
+        <div class="product-actions">
+          ${outOfStock
+            ? `<button class="btn-add-cart" disabled>பொருள் இல்லை</button>`
+            : inCart
+              ? `<div class="qty-control">
+                  <button class="qty-btn" onclick="updateCartQty(${p.id},-1)">−</button>
+                  <span class="qty-num">${inCart.qty}</span>
+                  <button class="qty-btn" onclick="updateCartQty(${p.id},1)">+</button>
+                </div>`
+              : `<button class="btn-add-cart" onclick="addToCart(${p.id})">🛒 வண்டியில் சேர்</button>`
+          }
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterByCategory(cat) {
+  currentFilter = cat;
+  renderCategories(); renderFilterTabs();
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  let list = cat==='all' ? products : products.filter(p=>p.category===cat);
+  if(search) list = list.filter(p=>p.nameTa.toLowerCase().includes(search)||p.nameEn.toLowerCase().includes(search));
+  renderProducts(list);
+  document.getElementById('productsSection').scrollIntoView({behavior:'smooth'});
+}
+
+function searchProducts() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  let list = currentFilter==='all' ? products : products.filter(p=>p.category===currentFilter);
+  if(q) list = list.filter(p=>p.nameTa.toLowerCase().includes(q)||p.nameEn.toLowerCase().includes(q)||p.nameEn.toLowerCase().includes(q));
+  renderProducts(list);
+}
+
+function updateHeroStats() {
+  const counts = {};
+  categories.forEach(c=>counts[c.name]=products.filter(p=>p.category===c.name).length);
+  document.getElementById('heroFoodCount').textContent = (counts['உணவு பொருட்கள்']||0)+' items';
+  document.getElementById('heroCareCount').textContent = (counts['தனிநபர் பராமரிப்பு']||0)+' items';
+  document.getElementById('heroSnackCount').textContent = (counts['ஸ்நாக்ஸ்']||0)+' items';
+  document.getElementById('heroBevCount').textContent = (counts['பானங்கள்']||0)+' items';
+}
+
+// ============================================================
+// CART
+// ============================================================
+function addToCart(id) {
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty++;
+  else cart.push({...p, qty:1});
+  updateCartUI();
+  showToast(`✅ ${p.nameTa} வண்டியில் சேர்க்கப்பட்டது!`);
+  filterByCategory(currentFilter);
+}
+
+function updateCartQty(id, delta) {
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+  filterByCategory(currentFilter);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+  renderCartSidebar();
+}
+
+function clearCart() { cart = []; updateCartUI(); }
+
+function updateCartUI() {
+  const total = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent = total;
+  renderCartSidebar();
+}
+
+function renderCartSidebar() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  if(!cart.length) {
+    container.innerHTML = `<div class="cart-empty"><span class="emoji">🛒</span><p>வண்டி காலியாக உள்ளது</p><p style="font-size:12px;margin-top:6px">பொருட்களை சேர்க்கவும்!</p></div>`;
+    footer.style.display='none'; return;
+  }
+  footer.style.display='block';
+  container.innerHTML = cart.map(item=>{
+    const price = item.discount ? Math.round(item.price*(1-item.discount/100)) : item.price;
+    return `<div class="cart-item">
+      <div class="cart-item-img" style="overflow:hidden">
+        ${item.imgData
+          ? `<img src="${item.imgData}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;">`
+          : item.emoji||'🛒'}
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.nameTa}</div>
+        <div class="cart-item-price">₹${price} × ${item.qty} = ₹${price*item.qty}</div>
+        <div class="cart-item-qty">
+          <button onclick="updateCartQty(${item.id},-1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="updateCartQty(${item.id},1)">+</button>
+        </div>
+      </div>
+      <button class="remove-item" onclick="removeFromCart(${item.id})">🗑️</button>
+    </div>`;
+  }).join('');
+  const grandTotal = cart.reduce((s,i)=>{
+    const p = i.discount ? Math.round(i.price*(1-i.discount/100)) : i.price;
+    return s + p*i.qty;
+  },0);
+  document.getElementById('cartTotal').textContent = '₹'+grandTotal;
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function goToCheckout() {
+  if(!cart.length) { showToast('வண்டி காலியாக உள்ளது!'); return; }
+  toggleCart();
+  showPage('checkout');
+}
+
+// ============================================================
+// CHECKOUT
+// ============================================================
+function renderOrderSummary() {
+  const el = document.getElementById('orderSummaryItems');
+  if(!el) return;
+  let html = '';
+  let total = 0;
+  cart.forEach(item=>{
+    const p = item.discount ? Math.round(item.price*(1-item.discount/100)) : item.price;
+    const sub = p*item.qty;
+    total += sub;
+    html += `<div class="order-item"><span>${item.emoji} ${item.nameTa} × ${item.qty}</span><span>₹${sub}</span></div>`;
+  });
+  html += `<div class="order-item"><span>🛚 டெலிவரி</span><span style="color:var(--green)">இலவசம்</span></div>`;
+  html += `<div class="order-item"><span>மொத்தம்</span><span style="color:var(--green)">₹${total}</span></div>`;
+  el.innerHTML = html;
+  document.querySelectorAll('.payment-option').forEach(opt=>{
+    opt.onclick=()=>{ document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected')); opt.classList.add('selected'); };
+  });
+}
+
+function placeOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  if(!name||!phone||!address) { showToast('⚠️ அனைத்து விவரங்களையும் நிரப்பவும்!'); return; }
+  const payment = document.querySelector('input[name=payment]:checked')?.value||'cod';
+  const total = cart.reduce((s,i)=>{ const p=i.discount?Math.round(i.price*(1-i.discount/100)):i.price; return s+p*i.qty; },0);
+  const order = { id: orders.length+1, name, phone, address, payment, total, items:[...cart], time: new Date().toLocaleString('ta-IN'), status:'Pending' };
+  orders.push(order);
+  saveOrders();
+  // Update product quantities
+  cart.forEach(ci=>{ const p=products.find(x=>x.id===ci.id); if(p){ p.qty=Math.max(0,p.qty-ci.qty); if(p.qty===0)p.status='outofstock'; }});
+  saveProducts();
+
+  // Build WhatsApp message
+  const itemLines = cart.map(i=>{
+    const pr = i.discount ? Math.round(i.price*(1-i.discount/100)) : i.price;
+    return `• ${i.emoji} ${i.nameTa} (${i.nameEn}) x${i.qty} = ₹${pr*i.qty}`;
+  }).join('\n');
+  const payLabel = payment==='cod' ? 'Cash on Delivery 💵' : 'UPI / Online 📱';
+  const waMsg = encodeURIComponent(
+    `🛒 *புதிய ஆர்டர் - மாலிகை கடை*\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `👤 பெயர்: ${name}\n` +
+    `📞 மொபைல்: ${phone}\n` +
+    `📍 முகவரி: ${address}\n` +
+    `🕐 நேரம்: ${document.getElementById('custTime').value}\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `🧾 *ஆர்டர் விவரம்:*\n${itemLines}\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `💰 *மொத்தம்: ₹${total}*\n` +
+    `💳 பணம்: ${payLabel}\n` +
+    `━━━━━━━━━━━━━━━\n` +
+    `நன்றி! விரைவில் டெலிவரி செய்யப்படும் 🙏`
+  );
+  setTimeout(()=>{ window.open(`https://wa.me/918428543189?text=${waMsg}`, '_blank'); }, 800);
+
+  document.getElementById('checkoutForm').style.display='none';
+  document.getElementById('orderSuccessMsg').classList.add('show');
+  showToast('✅ ஆர்டர் பதிவாகியுள்ளது! WhatsApp திறக்கிறது...');
+}
+
+// ============================================================
+// ADMIN AUTH
+// ============================================================
+let isAdmin = false;
+function adminLogin() {
+  var u = document.getElementById("adminUser").value.trim();
+  var p = document.getElementById("adminPass").value.trim();
+  var err = document.getElementById("loginError");
+  if(u === "kalis" && p === "kalis@2007") {
+    isAdmin = true;
+    err.style.display = "none";
+    document.getElementById("adminLoginPage").style.display = "none";
+    document.getElementById("customerSection").style.display = "none";
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("checkoutPage").style.display = "none";
+    document.getElementById("adminDashboardPage").style.display = "block";
+    renderAdminDashboard();
+    window.scrollTo(0,0);
+  } else {
+    err.style.display = "block";
+    err.textContent = "❌ தவறான username அல்லது password!";
+  }
+}
+function adminLogout() {
+  isAdmin=false; document.getElementById('adminUser').value=''; document.getElementById('adminPass').value='';
+  showPage('home');
+}
+
+// ============================================================
+// ADMIN SECTIONS
+// ============================================================
+function showAdminSection(sec) {
+  ['dashboard','products','orders','stock'].forEach(s=>{
+    const el=document.getElementById('sec-'+s);
+    if(el) el.style.display = s===sec?'block':'none';
+  });
+  if(sec==='dashboard') renderAdminDashboard();
+  if(sec==='products') renderAdminProducts();
+  if(sec==='orders') renderAdminOrders();
+  if(sec==='stock') renderStockTable();
+}
+
+function setAdminNav(el) {
+  document.querySelectorAll('.admin-nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function renderAdminDashboard() {
+  const total = products.length;
+  const available = products.filter(p=>p.status==='available').length;
+  const outOfStock = products.filter(p=>p.status==='outofstock'||p.qty===0).length;
+  const totalOrders = orders.length;
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value">${total}</div><div class="stat-label">மொத்த பொருட்கள்</div></div>
+    <div class="stat-card yellow"><div class="stat-icon">✅</div><div class="stat-value">${available}</div><div class="stat-label">கிடைக்கும் பொருட்கள்</div></div>
+    <div class="stat-card red"><div class="stat-icon">❌</div><div class="stat-value">${outOfStock}</div><div class="stat-label">இல்லாத பொருட்கள்</div></div>
+    <div class="stat-card orange"><div class="stat-icon">🧾</div><div class="stat-value">${totalOrders}</div><div class="stat-label">மொத்த ஆர்டர்கள்</div></div>
+  `;
+  const tbody = document.getElementById('dashProductTable');
+  tbody.innerHTML = products.slice(-5).reverse().map(p=>`
+    <tr><td>${p.emoji} ${p.nameTa}</td><td><small>${p.category}</small></td><td>₹${p.price}</td><td>${p.qty} ${p.unit}</td>
+    <td><span class="status-badge ${p.qty===0||p.status==='outofstock'?'outofstock':'available'}">${p.qty===0||p.status==='outofstock'?'இல்லை':'கிடைக்கும்'}</span></td></tr>
+  `).join('');
+}
+
+function renderAdminProducts() {
+  const tbody = document.getElementById('adminProductTable');
+  tbody.innerHTML = products.map(p=>`
+    <tr>
+      <td>
+        ${p.imgData
+          ? `<img src="${p.imgData}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #eee;">`
+          : `<span style="font-size:24px">${p.emoji||'🛒'}</span>`}
+      </td>
+      <td><b style="font-family:'Noto Sans Tamil',sans-serif">${p.nameTa}</b></td>
+      <td>${p.nameEn}</td>
+      <td><small>${p.category}</small></td>
+      <td>₹${p.price}/${p.unit}</td>
+      <td>${p.qty}</td>
+      <td><span class="status-badge ${p.qty===0||p.status==='outofstock'?'outofstock':'available'}">${p.qty===0||p.status==='outofstock'?'இல்லை ❌':'கிடைக்கும் ✅'}</span></td>
+      <td>
+        <button class="tbl-btn tbl-edit" onclick="openEditModal(${p.id})">✏️ திருத்து</button>
+        <button class="tbl-btn tbl-delete" onclick="deleteProduct(${p.id})">🗑️ அழி</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderAdminOrders() {
+  const tbody = document.getElementById('ordersTable');
+  if(!orders.length) { tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-light)">ஆர்டர்கள் இல்லை</td></tr>'; return; }
+  tbody.innerHTML = orders.map(o=>`
+    <tr>
+      <td>#${o.id}</td>
+      <td>${o.name}</td>
+      <td>${o.phone}</td>
+      <td>₹${o.total}</td>
+      <td>${o.payment==='cod'?'💵 COD':'📱 UPI'}</td>
+      <td style="font-size:12px">${o.time}</td>
+      <td><span class="status-badge available">Pending</span></td>
+    </tr>
+  `).join('');
+}
+
+function renderStockTable() {
+  const tbody = document.getElementById('stockTable');
+  const sorted = [...products].sort((a,b)=>a.qty-b.qty);
+  tbody.innerHTML = sorted.map(p=>{
+    const low = p.qty>0 && p.qty<=10;
+    const out = p.qty===0||p.status==='outofstock';
+    return `<tr>
+      <td>
+        ${p.imgData
+          ? `<img src="${p.imgData}" style="width:40px;height:40px;object-fit:cover;border-radius:8px;border:1px solid #eee;">`
+          : `<span style="font-size:24px">${p.emoji||'🛒'}</span>`}
+      </td>
+      <td><b style="font-family:'Noto Sans Tamil',sans-serif">${p.nameTa}</b></td>
+      <td>${p.qty} ${p.unit}</td>
+      <td><span class="status-badge ${out?'outofstock':low?'outofstock':'available'}">${out?'இல்லை ❌':low?'குறைவாக ⚠️':'நல்லது ✅'}</span></td>
+      <td><button class="tbl-btn tbl-edit" onclick="openEditModal(${p.id})">திருத்து</button></td>
+    </tr>`;
+  }).join('');
+}
+
+// ============================================================
+// PRODUCT CRUD
+// ============================================================
+function openProductModal() {
+  editingId = null;
+  document.getElementById('modalTitle').textContent = '➕ புதிய பொருள் சேர்க்கவும்';
+  document.getElementById('modalSaveBtn').textContent = 'சேமி ✅';
+  ['pNameTa','pNameEn','pUnit','pPrice','pQty','pDiscount'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('pCategory').value = 'உணவு பொருட்கள்';
+  document.getElementById('pStatus').value = 'available';
+  document.getElementById('pImageFile').value = '';
+  currentImgData = '';
+  document.getElementById('imgPreviewImg').src = '';
+  document.getElementById('imgPreviewImg').style.display = 'none';
+  document.getElementById('imgPreviewPlaceholder').style.display = 'block';
+  document.getElementById('productModal').classList.add('open');
+}
+
+function openEditModal(id) {
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('modalTitle').textContent = '✏️ பொருளை திருத்துங்கள்';
+  document.getElementById('pNameTa').value = p.nameTa;
+  document.getElementById('pNameEn').value = p.nameEn;
+  document.getElementById('pCategory').value = p.category;
+  document.getElementById('pPrice').value = p.price;
+  document.getElementById('pUnit').value = p.unit;
+  document.getElementById('pQty').value = p.qty;
+  document.getElementById('pDiscount').value = p.discount||0;
+  document.getElementById('pStatus').value = p.status;
+  document.getElementById('pImageFile').value = '';
+  currentImgData = p.imgData || '';
+  if(p.imgData) {
+    document.getElementById('imgPreviewImg').src = p.imgData;
+    document.getElementById('imgPreviewImg').style.display = 'block';
+    document.getElementById('imgPreviewPlaceholder').style.display = 'none';
+  } else {
+    document.getElementById('imgPreviewImg').style.display = 'none';
+    document.getElementById('imgPreviewPlaceholder').style.display = 'block';
+  }
+  document.getElementById('productModal').classList.add('open');
+}
+
+function saveProduct() {
+  const imgData = currentImgData || '';
+  const nameTa = document.getElementById('pNameTa').value.trim();
+  const nameEn = document.getElementById('pNameEn').value.trim();
+  const category = document.getElementById('pCategory').value;
+  const price = parseFloat(document.getElementById('pPrice').value)||0;
+  const unit = document.getElementById('pUnit').value.trim()||'piece';
+  const qty = parseInt(document.getElementById('pQty').value)||0;
+  const discount = parseInt(document.getElementById('pDiscount').value)||0;
+  const status = document.getElementById('pStatus').value;
+  if(!nameTa||!nameEn||!price) { showToast('⚠️ அனைத்து விவரங்களையும் நிரப்பவும்!'); return; }
+  if(editingId) {
+    const idx = products.findIndex(p=>p.id===editingId);
+    if(idx>-1) products[idx] = {...products[idx],imgData,nameTa,nameEn,category,price,unit,qty,discount,status:qty===0?'outofstock':status};
+    showToast('✅ பொருள் வெற்றிகரமாக திருத்தப்பட்டது!');
+  } else {
+    products.push({id:nextId++,imgData,nameTa,nameEn,category,price,unit,qty,discount,status:qty===0?'outofstock':status});
+    saveNextId();
+    showToast('✅ புதிய பொருள் சேர்க்கப்பட்டது!');
+  }
+  saveProducts();
+  closeModal();
+  renderAdminProducts();
+  updateHeroStats();
+}
+
+function deleteProduct(id) {
+  const p = products.find(x=>x.id===id);
+  if(confirm(`"${p?.nameTa}" - இந்த பொருளை நீக்க வேண்டுமா?`)) {
+    products = products.filter(x=>x.id!==id);
+    cart = cart.filter(c=>c.id!==id);
+    saveProducts();
+    updateCartUI();
+    renderAdminProducts();
+    updateHeroStats();
+    showToast('🗑️ பொருள் நீக்கப்பட்டது!');
+  }
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  editingId = null;
+}
+document.getElementById('productModal').addEventListener('click',e=>{if(e.target===document.getElementById('productModal'))closeModal();});
+
+// ============================================================
+// HELPERS
+// ============================================================
+function setActiveNav(el) {
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  renderCategories();
+  renderFilterTabs();
+  renderProducts(products);
+  updateHeroStats();
+}
+
+init();
+</script>
+</body>
+</html>
